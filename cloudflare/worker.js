@@ -1,5 +1,5 @@
 // The accounts server: sign-up and sign-in, Messages, FaceTime calls, synced data and online chess.
-// It answers the same requests as BrowOS's own server, so the apps work without changes.
+// It answers the same requests as the original server, so the apps work without changes.
 // Everything is kept in one Durable Object, which has its own small SQLite database.
 import { DurableObject } from 'cloudflare:workers'
 import { Chess } from './chess.js'

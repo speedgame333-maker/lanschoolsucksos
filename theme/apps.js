@@ -1,4 +1,4 @@
-// The apps from the original LanschoolsucksOS page that BrowOS doesn't have: a dock folder, Launchpad icons and windows.
+// The apps from the original LanschoolsucksOS page that the built apps don't include: a dock folder, Launchpad icons and windows.
 (function () {
   var EMBED = 'https://bulsobk.s3.dualstack.us-east-1.amazonaws.com/index.html#/embed?w='
   var AWS = 'https://c74verlrul246sz72gyyuqqbzi0ztodz.lambda-url.us-east-1.on.aws/'
@@ -38,7 +38,7 @@
   var icon = function (id, cls) { return make('img', { src: base + 'icons/' + id + '.png', alt: '', className: cls || '', draggable: false }) }
 
   // ---- Windows ----
-  // They sit in their own layer next to BrowOS's. Whichever layer was used last goes on top.
+  // They sit in their own layer next to the desktop's. Whichever layer was used last goes on top.
   var layer = make('div', { id: 'ls-windows' })
   var open = {}, top = 1
   function raise(on) { layer.dataset.front = on; if (!on) mark(null) }
@@ -161,7 +161,7 @@
     if (none) none.style.display = hits ? 'none' : ''
   }
 
-  // BrowOS draws its desktop itself, so add our pieces whenever they're missing.
+  // The desktop draws its desktop itself, so add our pieces whenever they're missing.
   var watched
   function place() {
     var desk = document.querySelector('.desktop')
@@ -175,14 +175,14 @@
     var grid = document.querySelector('.lp-grid')
     if (grid && pads[0].parentNode !== grid) grid.append.apply(grid, pads)
     if (grid) filter()
-    // BrowOS draws its own logo on the About icon; cover it with ours.
+    // The desktop draws its own logo on the About icon; cover it with ours.
     if (grid) grid.querySelectorAll('.lp-item:not(.ls-lp)').forEach(function (b) {
       b.classList.toggle('ls-about', /^About /.test(b.textContent))
     })
     var wins = document.querySelector('.windows')
     if (wins && wins !== watched) {
       watched = wins
-      // Bring BrowOS's layer forward when one of its windows opens or becomes active, such as from Launchpad.
+      // Bring the desktop's layer forward when one of its windows opens or becomes active, such as from Launchpad.
       new MutationObserver(function (list) {
         if (list.some(function (m) { return m.type === 'childList' ? m.target === wins && m.addedNodes.length : m.target.dataset.active === 'true' })) raise(false)
       }).observe(wins, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-active'] })

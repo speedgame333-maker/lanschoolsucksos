@@ -1,4 +1,4 @@
-/* LanschoolsucksOS theme for the BrowOS build. Values come from the original LanschoolsucksOS page. */
+/* LanschoolsucksOS theme for the built apps. Values come from the original LanschoolsucksOS page. */
 :root {
   --ls-logo: url(./logo.png);
   --ls-glass: blur(38px) saturate(200%);
@@ -162,7 +162,7 @@
 .ls-about > :first-child { visibility: hidden; }
 .ls-about::before { content: ""; position: absolute; top: 8px; left: 50%; width: 84px; height: 84px; margin-left: -42px; background: var(--ls-logo) center / contain no-repeat; }
 
-/* Music, Movies and Safari keep BrowOS's own look, so put its values back inside their windows. */
+/* Music, Movies and Safari keep their original look, so put those values back inside their windows. */
 .win:is([data-app=music], [data-app=movies], [data-app=safari]) { color: var(--text); }
 :root[data-theme=dark] .win:is([data-app=music], [data-app=movies], [data-app=safari]) {
   --bg: #1a1a1c; --chrome: #2b2b2e; --field-focus: #1a1a1c; --tab-active: #3b3b3f;
@@ -177,5 +177,5 @@
 :root[data-theme=dark] .win:is([data-app=music], [data-app=movies], [data-app=safari]) { box-shadow: 0 0 0 .5px #ffffff29, 0 10px 30px #0006; }
 :root[data-theme=dark] .win[data-active=true]:is([data-app=music], [data-app=movies], [data-app=safari]) { box-shadow: 0 0 0 .5px #ffffff38, 0 28px 70px #0000008c; }
 
-/* BrowOS's "deprecated" notice, which is about their site and not this one. */
+/* The old "deprecated" notice. */
 .desktop > div[role=status][style*="2147483000"] { display: none !important; }

@@ -1,4 +1,4 @@
-// LanschoolsucksOS layer over the BrowOS build: start screen, snow, edge glow and naming.
+// LanschoolsucksOS layer over the built apps: start screen, snow, edge glow and naming.
 (function () {
   var NAME = 'LanschoolsucksOS'
   var html = document.documentElement
@@ -41,7 +41,7 @@
     bar.offsetWidth // lay out first, so the fill animates
     bar.dataset.go = ''
     await wait(1700)
-    // BrowOS fades and removes #boot when the desktop is ready. Give up after 20s so its own boot screen shows instead.
+    // The desktop fades and removes #boot when the desktop is ready. Give up after 20s so its own boot screen shows instead.
     for (var n = 0; n < 200; n++) {
       var boot = document.getElementById('boot')
       if (!boot || boot.dataset.done === 'true') break
@@ -70,7 +70,7 @@
     if (now - last < 30) return // about 30fps, to stay light on slow laptops
     var step = Math.min((now - last) / 16.7, 4) || 1
     last = now
-    // They live inside the desktop, so windows and the dock stay in front. Put them back if BrowOS redraws it.
+    // They live inside the desktop, so windows and the dock stay in front. Put them back if the desktop redraws it.
     var desk = document.querySelector('.desktop')
     if (!desk) return
     if (canvas.parentNode !== desk) desk.append(canvas, glow)
@@ -90,18 +90,27 @@
   })(0)
 
   // ---- Naming ----
-  // The bundle's own strings are obfuscated, so rename on screen. Anything typed by people is left alone.
-  // Music, Movies and Safari are kept exactly as they are in BrowOS, names included.
-  var OLD = /BrowOS/g, SAME = '.win:is([data-app=music],[data-app=movies],[data-app=safari])'
-  var SKIP = 'input,textarea,[contenteditable],script,style,' + SAME
+  // Visitors from before the name was changed have the starter files, songs and events saved under the old one.
+  try {
+    var STARTERS = /(Welcome to |Explore |# )BrowOS|BrowOS( Sessions| is an independent project)/g
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf('browos') !== 0) return
+      var v = localStorage.getItem(k), w = v.replace(STARTERS, function (all) { return all.replace('BrowOS', NAME) })
+      if (w !== v) localStorage.setItem(k, w)
+    })
+  } catch (e) { /* storage is off */ }
+  // The name is already changed in the built apps. This catches text that arrives from elsewhere, such as saved data.
+  // Anything typed by people is left alone.
+  var OLD = /BrowOS/g, SKIP = 'input,textarea,[contenteditable],script,style,.msg-text'
   function text(n) {
+    // Movies names its server in its connection error.
+    if (n.nodeValue.indexOf('(api.daylit.net)') >= 0) n.nodeValue = n.nodeValue.replace(/\s*\(api\.daylit\.net\)/, '')
     if (n.nodeValue.indexOf('BrowOS') < 0) return
     if (n.parentElement && n.parentElement.closest(SKIP)) return
     n.nodeValue = n.nodeValue.replace(OLD, NAME)
   }
   function attrs(el) {
-    if (el.closest(SAME)) return
-    ['aria-label', 'title'].forEach(function (k) {
+    ['aria-label', 'title', 'placeholder', 'alt'].forEach(function (k) {
       var v = el.getAttribute(k)
       if (v && v.indexOf('BrowOS') >= 0) el.setAttribute(k, v.replace(OLD, NAME))
     })
@@ -120,5 +129,5 @@
       else if (m.type === 'attributes') attrs(m.target)
       else text(m.target)
     })
-  }).observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title'] })
+  }).observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] })
 })()

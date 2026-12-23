@@ -2,11 +2,11 @@
 // Scramjet and Wisp carry HTTP and WebSockets only, so a page's WebRTC (cloud gaming video, calls) would connect
 // straight from the viewer's browser to the site. This rewrites every RTCPeerConnection to gather relay candidates from
 // our TURN server on the box and nothing else (iceTransportPolicy 'relay'), so all of its traffic goes through the box.
-// The credentials come from the BrowOS window (proxy.ts fetches /api/turn into window.__browosTurnCfg); without them
+// The credentials come from the LanschoolsucksOS window (proxy.ts fetches /api/turn into window.__browosTurnCfg); without them
 // the connection gets no servers and fails, rather than leaking a direct connection.
 ;(function () {
   if (globalThis.__browosRTC) return
-  // Find the BrowOS window now, before Scramjet hooks window.parent to hide it from the page.
+  // Find the LanschoolsucksOS window now, before Scramjet hooks window.parent to hide it from the page.
   var host = null
   try {
     var w = self
@@ -30,7 +30,7 @@
     var t = turn()
     out.iceServers = t ? t.iceServers : []
     out.iceTransportPolicy = 'relay'
-    if (!t) console.warn('[BrowOS] WebRTC relay credentials are not loaded; this connection will not work.')
+    if (!t) console.warn('[LanschoolsucksOS] WebRTC relay credentials are not loaded; this connection will not work.')
     return out
   }
   function patch(win) {
@@ -56,7 +56,7 @@
       try { Object.defineProperty(P, 'toString', { value: function toString() { return native }, writable: true, configurable: true }) } catch (e) { /* ignore */ }
       win.RTCPeerConnection = P
       if (win.webkitRTCPeerConnection) win.webkitRTCPeerConnection = P
-    } catch (e) { console.error('[BrowOS] could not patch RTCPeerConnection', e) }
+    } catch (e) { console.error('[LanschoolsucksOS] could not patch RTCPeerConnection', e) }
   }
   globalThis.__browosRTC = patch
   patch(self)
