@@ -63,7 +63,7 @@
   var flakes = Array.from({ length: 90 }, function () {
     return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + .8, d: Math.random() * 90, v: Math.random() * .7 + .4 }
   })
-  // Off when the system, or Reduce Motion in Settings, asks for less movement.
+  // Off when the system, or Reduce Motion in Settings, or Low Power Mode asks for less movement.
   var calm = matchMedia('(prefers-reduced-motion: reduce)')
   ;(function draw(now) {
     requestAnimationFrame(draw)
@@ -75,7 +75,7 @@
     if (!desk) return
     if (canvas.parentNode !== desk) desk.append(canvas, glow)
     ctx.clearRect(0, 0, w, h)
-    if (calm.matches || html.dataset.motion === 'reduced') return
+    if (calm.matches || html.dataset.motion === 'reduced' || 'lowPower' in html.dataset) return
     angle += .01 * step
     ctx.fillStyle = 'rgba(255,255,255,.75)'
     ctx.beginPath()
