@@ -176,3 +176,6 @@
 .win:is([data-app=music], [data-app=movies], [data-app=safari]):not([data-max=true]) > .win-body { border-radius: 0 0 16px 16px; }
 :root[data-theme=dark] .win:is([data-app=music], [data-app=movies], [data-app=safari]) { box-shadow: 0 0 0 .5px #ffffff29, 0 10px 30px #0006; }
 :root[data-theme=dark] .win[data-active=true]:is([data-app=music], [data-app=movies], [data-app=safari]) { box-shadow: 0 0 0 .5px #ffffff38, 0 28px 70px #0000008c; }
+
+/* BrowOS's "deprecated" notice, which is about their site and not this one. */
+.desktop > div[role=status][style*="2147483000"] { display: none !important; }

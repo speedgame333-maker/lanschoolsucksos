@@ -2,8 +2,8 @@
 
 A LanschoolsucksOS-themed version of [BrowOS](https://github.com/picoskids/browos) v1.0.5.
 
-The BrowOS build is unchanged except for one line in `assets/index-*.js`, which lets `theme/accounts.js` send account
-requests to this site's own server. The theme is in `theme/`:
+The BrowOS build is unchanged except in `assets/index-*.js`: `theme/accounts.js` can send account requests to this site's
+own server, and the ads (pop-ups, banners and the sponsored card) are switched off. The theme is in `theme/`:
 
 - `theme.css`: colors, dock, menu bar, windows, start screen
 - `theme.js`: start screen, snow, edge glow, on-screen name
@@ -30,6 +30,6 @@ database to create. Deploying this repository to Cloudflare (`npx wrangler deplo
 together. **The first account created becomes the owner**, so sign up before sharing the link. The owner can type `!help`
 in Global Chat for the moderation commands.
 
-If the website stays somewhere else, put the Cloudflare address in `SERVER` at the top of `theme/accounts.js`.
+The website can be on any host. The Cloudflare address it uses is `SERVER`, at the top of `theme/accounts.js`.
 
 Music, Movies and Safari still load their content through BrowOS's servers.

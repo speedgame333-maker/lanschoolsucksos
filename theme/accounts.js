@@ -1,12 +1,13 @@
 // Sends everything that needs an account (and online chess) to this site's own Cloudflare server instead of BrowOS's.
 // The BrowOS build asks window.LSO_ACCOUNTS before each request it makes; everything else still goes where it did.
 ;(function () {
-  // Leave empty when Cloudflare hosts the whole site. If the site is hosted somewhere else (GitHub Pages, Netlify),
-  // put the Cloudflare address here, such as 'https://lanschoolsucksos.example.workers.dev'
-  var SERVER = ''
+  // The Cloudflare address that keeps the accounts. The site itself can be on any host (jsDelivr, S3, GitHub Pages).
+  var SERVER = 'https://lanschoolsucksos.henryrinderknecht75.workers.dev'
 
   var OURS = /^(?:https?:\/\/[^/]+)?(\/api\/(?:account|messages|sync|stats|room|chess)\/.*)$/
   window.LSO_ACCOUNTS = function (url, options) {
+    // BrowOS's sponsored desktop card: answer that there is none.
+    if (/\/api\/card(\/|$|\?)/.test(url)) return Promise.resolve(new Response('{"card":null}', { headers: { 'content-type': 'application/json' } }))
     var path = OURS.exec(url)
     if (!path) return null
     return fetch(SERVER.replace(/\/$/, '') + path[1], options).then(function (r) {

@@ -90,18 +90,12 @@
   })(0)
 
   // ---- Naming ----
-  // The bundle's own strings are obfuscated, so rename on screen. Anything typed by people is left alone, and so is
-  // BrowOS's own shutdown notice, which is about their service and not this version. Music, Movies and Safari are kept
-  // exactly as they are in BrowOS, names included.
+  // The bundle's own strings are obfuscated, so rename on screen. Anything typed by people is left alone.
+  // Music, Movies and Safari are kept exactly as they are in BrowOS, names included.
   var OLD = /BrowOS/g, SAME = '.win:is([data-app=music],[data-app=movies],[data-app=safari])'
   var SKIP = 'input,textarea,[contenteditable],script,style,' + SAME
   function text(n) {
     if (n.nodeValue.indexOf('BrowOS') < 0) return
-    if (/^BrowOS is deprecated/.test(n.nodeValue)) {
-      // Accounts here are this site's own, so the part about BrowOS accounts moving does not apply.
-      if (/account will transfer/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/, and your account will transfer over/, '')
-      return
-    }
     if (n.parentElement && n.parentElement.closest(SKIP)) return
     n.nodeValue = n.nodeValue.replace(OLD, NAME)
   }
