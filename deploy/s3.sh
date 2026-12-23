@@ -4,6 +4,7 @@
 set -euo pipefail
 export AWS_PAGER=""
 REGION=us-east-1
+export AWS_REGION=$REGION AWS_DEFAULT_REGION=$REGION
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 BUCKET="lanschoolsucksos-$ACCOUNT"
 SITE="https://$BUCKET.s3.amazonaws.com/index.html"
