@@ -1,6 +1,6 @@
 # LanschoolsucksOS
 
-A desktop that runs in the browser. Based on [BrowOS](https://github.com/picoskids/browos) v1.0.5.
+A desktop that runs in the browser.
 
 Changes to the built apps in `assets/`: the name, account requests go to this site's own server (`theme/accounts.js`),
 and the ads are switched off. The theme is in `theme/`:
@@ -33,3 +33,9 @@ in Global Chat for the moderation commands.
 The website can be on any host. The Cloudflare address it uses is `SERVER`, at the top of `theme/accounts.js`.
 
 Music, Movies and Safari still load their content through the original servers.
+
+## Amazon S3
+
+In AWS CloudShell, this makes the bucket the first time and updates the site after that:
+
+    curl -fsSL https://raw.githubusercontent.com/speedgame333-maker/lanschoolsucksos/main/deploy/s3.sh | bash

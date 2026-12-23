@@ -7,3 +7,4 @@ node_modules
 cloudflare
 wrangler.jsonc
 README.md
+deploy
