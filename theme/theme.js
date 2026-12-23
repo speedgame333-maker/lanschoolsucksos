@@ -96,7 +96,12 @@
   var OLD = /BrowOS/g, SAME = '.win:is([data-app=music],[data-app=movies],[data-app=safari])'
   var SKIP = 'input,textarea,[contenteditable],script,style,' + SAME
   function text(n) {
-    if (n.nodeValue.indexOf('BrowOS') < 0 || /^BrowOS is deprecated/.test(n.nodeValue)) return
+    if (n.nodeValue.indexOf('BrowOS') < 0) return
+    if (/^BrowOS is deprecated/.test(n.nodeValue)) {
+      // Accounts here are this site's own, so the part about BrowOS accounts moving does not apply.
+      if (/account will transfer/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/, and your account will transfer over/, '')
+      return
+    }
     if (n.parentElement && n.parentElement.closest(SKIP)) return
     n.nodeValue = n.nodeValue.replace(OLD, NAME)
   }

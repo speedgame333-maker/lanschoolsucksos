@@ -1,0 +1,9 @@
+{
+  // Cloudflare settings: serves this folder as the website, and runs the accounts server for addresses under /api/.
+  "name": "lanschoolsucksos",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": ".", "binding": "ASSETS", "html_handling": "none", "run_worker_first": ["/", "/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "ACCOUNTS", "class_name": "Accounts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Accounts"] }]
+}
