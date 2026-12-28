@@ -138,7 +138,7 @@ export class Accounts extends DurableObject {
     try {
       const url = new URL(request.url)
       const [area, ...path] = url.pathname.slice(5).split('/').map(decodeURIComponent)
-      const c = { request, url, path, method: request.method, ip: request.headers.get('cf-connecting-ip') ?? 'local' }
+     const c = { request, url, path, method: request.method, ip: request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? request.headers.get('cf-connecting-ip') ?? 'local' }
       c.at = (method, ...want) => method === c.method && want.length === path.length && want.every((w, i) => (w === '#' ? /^\d{1,15}$/.test(path[i]) : w === '*' || w === path[i]))
       c.body = async () => {
         const text = await this.text(request)

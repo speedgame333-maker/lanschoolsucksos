@@ -1,6 +1,6 @@
 // The apps from the original LanschoolsucksOS page that the built apps don't include: Launchpad icons and windows.
 (function () {
-  var EMBED = 'https://bulsobk.s3.dualstack.us-east-1.amazonaws.com/index.html#/embed?w='
+  var EMBED = 'https://s3.amazonaws.com/bulsobk/index.html#/embed?w='
   var AWS = 'https://c74verlrul246sz72gyyuqqbzi0ztodz.lambda-url.us-east-1.on.aws/'
   // To add an app: put a 'name.png' in theme/icons and a line here.
   //   url   opens the page in a window
